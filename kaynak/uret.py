@@ -120,4 +120,11 @@ sayfa('gizlilik.html','Gizlilik','Bu sitenin gizlilik bilgileri.',banner('Gizlil
 sayfa('404.html','Sayfa bulunamadı','Aradığınız sayfa bulunamadı.',f'<section><div class="ic metin tek"><h1>Sayfa bulunamadı</h1><p class="giris">Aradığınız sayfa taşınmış veya kaldırılmış olabilir.</p><div class="dug"><a class="d1" href="{TABAN}index.html">Ana sayfa</a><a class="d2" href="{TABAN}projeler.html">Projeler</a></div></div></section>',r=TABAN)
 (C/'veri.js').write_text('const PROJELER='+json.dumps([{'a':p['ad'],'s':p['s'],'i':p['iller'],'m':p['m'] or ', '.join(TUR[t] for t in p['tur'])} for p in P],ensure_ascii=False)+';\n')
 h=(C/'index.html').read_text();(C/'index.html').write_text(h.replace('<script src="app.js">','<script src="veri.js"></script><script src="app.js">'))
+# Tarayıcı eski dosyayı kullanmasın diye adreslere içerikten üretilen sürüm eklenir
+import hashlib
+V={f:hashlib.md5((C/f).read_bytes()).hexdigest()[:8] for f in ('style.css','app.js','veri.js')}
+for f in [*C.glob('*.html'),*C.glob('projeler/*.html')]:
+    h=f.read_text()
+    for a,v in V.items(): h=h.replace(a+'"',f'{a}?v={v}"')
+    f.write_text(h)
 print(len(P),'proje,',len(ILLER),'il,',BITEN,'tamamlanan')
