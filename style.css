@@ -20,7 +20,7 @@ main>section{padding:clamp(56px,7vw,96px) 0}.gri{background:var(--gri)}.koyu{bac
 .serit-ust{background:var(--koyu);color:#d3e0dd;font-size:.88rem}.serit-ust .ic{display:flex;justify-content:space-between;padding:8px 0}.serit-ust a{text-decoration:none;margin-left:28px}.serit-ust a:hover{text-decoration:underline}
 .ust{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--ciz)}.ust .ic{display:flex;align-items:center;gap:20px;min-height:84px}
 .marka{display:flex;align-items:center;gap:14px;text-decoration:none;margin-right:auto;font-size:.95rem;line-height:1.2;color:var(--soluk)}.marka img{height:50px;width:auto}.marka b{display:block;font-size:1.5rem;font-weight:700;color:var(--yazi);letter-spacing:-.02em}
-#menu{display:flex;gap:32px;font-weight:500}#menu a{text-decoration:none;padding:29px 0 25px;border-bottom:4px solid transparent}#menu a:hover,#menu [aria-current]{border-color:var(--sari)}
+#menu{display:flex;gap:32px;font-weight:500}#menu a{text-decoration:none;padding:29px 0;position:relative}#menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--sari);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.8,.2,1)}#menu a:hover::after,#menu [aria-current]::after{transform:none}
 .menu-ac,.ara{display:none}
 
 .kapak{background:var(--koyu);color:#fff;padding:clamp(36px,4.5vw,64px) 0!important}
@@ -69,7 +69,7 @@ footer{background:#0a2a26;color:#bdd0cb;font-size:.96rem}.alt{display:grid;grid-
 @media(max-width:1080px){
   .serit-ust{display:none}.ust .ic{min-height:70px;gap:10px}.marka img{height:42px}.marka b{font-size:1.3rem}
   .menu-ac,.ara{display:block;min-height:44px;padding:9px 16px;border-radius:2px;font-weight:600;border:1.5px solid var(--koyu);background:#fff;text-decoration:none}.ara{background:var(--sari);border-color:var(--sari)}
-  #menu{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;gap:0;padding:0 clamp(18px,4vw,48px) 14px;border-bottom:1px solid var(--ciz);box-shadow:0 14px 24px rgba(10,42,38,.14)}.acik #menu{display:flex}#menu a{padding:14px 0;border-bottom:1px solid var(--ciz);font-size:1.1rem}#menu [aria-current]{font-weight:700;border-color:var(--sari)}
+  #menu{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;gap:0;padding:0 clamp(18px,4vw,48px) 14px;border-bottom:1px solid var(--ciz);box-shadow:0 14px 24px rgba(10,42,38,.14)}.acik #menu{display:flex}#menu a{padding:14px 0;border-bottom:1px solid var(--ciz);font-size:1.1rem}#menu [aria-current]{font-weight:700}#menu a::after{height:3px}
   .belge{grid-template-columns:1fr}.ilgili{grid-template-columns:1fr 1fr}
 }
 @media(max-width:860px){
@@ -82,3 +82,52 @@ footer{background:#0a2a26;color:#bdd0cb;font-size:.96rem}.alt{display:grid;grid-
   .suz{border:0}.turler{width:100%;gap:22px;border-bottom:1px solid var(--ciz)}.suz label{width:100%;display:flex;align-items:center}.suz select{flex:1}
 }
 @media(max-width:520px){.ref div:first-child ul{columns:1}.bas{flex-direction:column;align-items:start;gap:10px;margin-bottom:22px}.belge article{grid-template-columns:1fr}.belge article img{max-width:220px}.cift,.ilgili{grid-template-columns:1fr}.bilgi div{grid-template-columns:104px 1fr}.marka span{font-size:.82rem}.marka b{font-size:1.2rem}.ara,.menu-ac{padding:9px 12px}.sema{font-size:.84rem}.sema>div{gap:8px}.sema b,.sema span{padding:10px 5px}.son{flex-direction:column;gap:8px}}
+
+/* ---- Hareket ---- */
+:root{--yay:cubic-bezier(.16,.84,.3,1)}
+.ust{transition:box-shadow .3s}.golge{box-shadow:0 8px 30px rgba(10,42,38,.13)}
+.dug a,.d1{transition:background .25s,color .25s,transform .25s var(--yay)}.dug a:hover,.d1:hover{transform:translateY(-2px)}
+.tum{background:linear-gradient(var(--sari),var(--sari)) 0 100%/100% 2px no-repeat;border:0;transition:background-size .35s var(--yay)}.tum:hover{background-size:45% 2px}
+.alan img,.gal img{transition:transform .9s var(--yay)}.alan a:hover img,.gal a:hover img{transform:scale(1.07)}
+.alan span{transition:transform .5s var(--yay)}.alan a:hover span{transform:translateY(-8px)}.alan a::before{content:"";position:absolute;z-index:2;left:0;bottom:0;height:5px;width:100%;background:var(--sari);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--yay)}.alan a:hover::before{transform:none}
+.satir .ad{transition:transform .35s var(--yay)}.satir:hover .ad{transform:translateX(10px)}
+/* açılış */
+.kapak{position:relative;overflow:hidden}.kapak>.ic{position:relative;z-index:1}.fon{position:absolute;inset:0;background:url(img/yol-3.jpg) center/cover;opacity:.62}.fon video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}.fon .hazir{opacity:1}
+.kapak::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(15,58,53,.97) 12%,rgba(15,58,53,.62) 48%,rgba(15,58,53,.42))}.kapak>.ic{z-index:2}
+.kapak .bos{fill:#255e56;stroke:#123f3a}
+.dur{position:absolute;z-index:3;right:clamp(18px,4vw,48px);bottom:16px;background:rgba(10,42,38,.7);color:#d3e0dd;border:1px solid #4a756e;border-radius:2px;padding:7px 13px;font-size:.88rem}.dur:hover{background:#0a2a26;color:#fff}
+.hat{fill:none;stroke:var(--sari);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;pointer-events:none}.hale{fill:none!important;stroke:var(--sari)!important;opacity:0;transform-box:fill-box;transform-origin:center;pointer-events:none}
+.il{transition:fill .45s}.secim{min-height:352px}
+@media(max-width:860px){.secim{min-height:0}.kapak::before{background:rgba(15,58,53,.72)}}
+/* sahne */
+.asama{background:#0a2a26;color:#fff}.asama .ic{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}.asama svg{width:100%;overflow:visible}
+.asama ol{list-style:none;padding:0;margin-top:30px}.asama li{padding:16px 0 16px 24px;border-left:3px solid #28544d}.asama li b{font-size:1.25rem;font-weight:600}.asama li p{color:#bdd0cb;margin-top:4px}
+.canli{height:360vh;padding:0!important}.canli .sabit{position:sticky;top:84px;height:calc(100vh - 84px);display:flex;align-items:center}
+.canli li{opacity:.6;transition:opacity .5s,border-color .5s}.canli li p{display:grid;transition:opacity .5s}
+.canli .tb{opacity:0;transform:translateY(-130px);transition:transform .85s cubic-bezier(.3,1.25,.5,1),opacity .4s}
+.canli[data-a="1"] li:nth-child(1),.canli[data-a="2"] li:nth-child(2),.canli[data-a="3"] li:nth-child(3),.canli[data-a="4"] li:nth-child(4){opacity:1;border-color:var(--sari)}
+.canli:is([data-a="1"],[data-a="2"],[data-a="3"],[data-a="4"]) .tb[data-n="1"],.canli:is([data-a="2"],[data-a="3"],[data-a="4"]) .tb[data-n="2"],.canli:is([data-a="3"],[data-a="4"]) .tb[data-n="3"],.canli[data-a="4"] .tb[data-n="4"]{opacity:1;transform:none}
+.arac{display:none}
+@media(max-width:860px){.asama .ic{grid-template-columns:1fr;gap:10px}.asama svg{order:-1}.canli .sabit{top:70px;height:calc(100svh - 70px)}.canli{height:320vh}.canli ol{display:grid;margin-top:14px}.canli li{grid-area:1/1;opacity:0}.asama svg{max-height:46svh}}
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .ust{view-transition-name:ust}.plist .liste{view-transition-name:liste}
+  ::view-transition-old(root){animation:cik .22s ease both}::view-transition-new(root){animation:gir .45s var(--yay) both}
+  .js .bel{opacity:0;transform:translateY(34px)}.js .bel.gor{opacity:1;transform:none;transition:opacity .75s var(--g,0s) ease-out,transform .95s var(--g,0s) var(--yay)}
+  .js .alan>.bel,.js .gal>.bel{transform:none;clip-path:inset(100% 0 0)}.js .alan>.bel.gor,.js .gal>.bel.gor{clip-path:inset(0);transition:clip-path 1.05s var(--g,0s) var(--yay),opacity .3s var(--g,0s)}
+  .js .bel .yol{transform:scaleX(0);transform-origin:left}.js .bel.gor .yol{transform:none;transition:transform 1.5s calc(var(--g,0s) + .25s) var(--yay)}.satir:hover .yol{animation:serit .7s linear infinite}
+  .kapak h1,.kapak .kyazi p,.kapak .dug,.secim{animation:yuksel 1s var(--yay) both}.kapak .kyazi p{animation-delay:.12s}.kapak .dug{animation-delay:.22s}.secim{animation-delay:.34s}
+  #harita .bos{animation:sol 1s both}#harita .il{animation:sol .7s var(--t,0s) both}#harita .nk{animation:dus .7s calc(var(--t,0s) + .15s) cubic-bezier(.3,1.5,.5,1) both}
+  .hat{animation:ciz 1.1s var(--yay) both}.nk.sec .hale{animation:hale 1.9s ease-out infinite}.durdu .hale{animation:none!important}
+  .secim li,.secim .tum{animation:yandan .5s var(--yay) both}.secim li:nth-child(2){animation-delay:.07s}.secim li:nth-child(3){animation-delay:.14s}.secim .tum{animation-delay:.2s}
+  .banner>img{animation:yaklas 1.6s var(--yay) both}.banner .ic,.phar .ic>div:first-child{animation:yuksel .9s .1s var(--yay) both}
+  .mini .nk{animation:dus .7s .5s cubic-bezier(.3,1.5,.5,1) both}
+  .canli[data-a="4"] .arac{display:block;animation:sur 5s linear infinite}.canli .a2{animation-duration:7s!important;animation-delay:-3s!important}.canli .a1,.canli .a2{animation-direction:reverse!important}.canli .a3{animation-delay:-1.4s!important}.canli .a4{animation-duration:6.2s!important;animation-delay:-4s!important}
+  .buyuk[open]{animation:gir .35s var(--yay)}
+  @media(max-width:1080px){.acik #menu{animation:in .3s var(--yay)}}
+  @supports(animation-timeline:scroll()){.banner>img{animation:yaklas 1.6s var(--yay) both,kayma linear both;animation-timeline:auto,scroll();animation-range:normal,0 500px}}
+}
+@keyframes cik{to{opacity:0}}@keyframes gir{from{opacity:0;transform:translateY(16px)}}@keyframes yuksel{from{opacity:0;transform:translateY(38px)}}@keyframes yandan{from{opacity:0;transform:translateX(-22px)}}@keyframes sol{from{opacity:0}}
+@keyframes dus{from{opacity:0;transform:translateY(-46px)}}@keyframes ciz{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes hale{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(4)}}
+@keyframes yaklas{from{scale:1.14}}@keyframes kayma{to{translate:0 70px}}@keyframes serit{to{background-position:30px 50%,0 0}}@keyframes in{from{opacity:0;transform:translateY(-12px)}}
+@keyframes sur{0%{transform:none;opacity:0}7%,90%{opacity:1}100%{transform:translate(334px,-163px);opacity:0}}

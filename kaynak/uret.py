@@ -1,8 +1,10 @@
 """Siteyi üretir:  python3 kaynak/uret.py
 Proje eklemek için kaynak/projeler.json dosyasına satır ekleyip yeniden çalıştırın."""
-import json,re,html,shutil
+import json,re,html,shutil,sys
 from pathlib import Path
-K=Path(__file__).resolve().parent;C=K.parent
+K=Path(__file__).resolve().parent;sys.path.insert(0,str(K));sys.dont_write_bytecode=True
+from yol import BOLUM as ASAMA
+C=K.parent
 TABAN='/aturan-yol-yapi/'   # yalnızca 404 sayfası kullanır; kendi alan adında '/' yapın
 P=json.loads((K/'projeler.json').read_text());SVG=(K/'harita.svg').read_text()
 TUR={'yol':'Karayolu','kopru':'Köprü ve kavşak','altyapi':'Altyapı','maden':'Maden ve kırmataş'}
@@ -25,7 +27,7 @@ def sayfa(yol,baslik,acik,govde,r='',aktif=''):
     (C/yol).write_text(f'''<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>{t}</title><meta name="description" content="{html.escape(acik)}"><meta property="og:title" content="{t}"><meta property="og:description" content="{html.escape(acik)}"><meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
-<meta name="theme-color" content="#0f3a35"><link rel="icon" href="{r}img/favicon.png"><link rel="preload" href="{r}font/archivo-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{r}style.css"></head>
+<script>document.documentElement.classList.add("js")</script><meta name="theme-color" content="#0f3a35"><link rel="icon" href="{r}img/favicon.png"><link rel="preload" href="{r}font/archivo-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{r}style.css"></head>
 <body><a class="atla" href="#icerik">İçeriğe geç</a>
 <div class="serit-ust"><div class="ic"><span>Maltepe Mah. Özveren Cad. No: 14/7, Çankaya, Ankara</span><span>{MAIL}{TEL}</span></div></div>
 <header class="ust"><div class="ic"><a class="marka" href="{r}index.html"><img src="{r}img/logo.png" alt="" width="73" height="59"><span><b>Aturan</b>Yol Yapı İnşaat</span></a>
@@ -58,9 +60,9 @@ son='<section class="cagri"><div class="ic"><div><h2>İletişim</h2><p>İhale, i
 
 # Ana sayfa
 sayfa('index.html','','Aturan Yol Yapı, 2005\'ten bu yana kamu kurumları ve özel sektör için karayolu, köprü, altyapı ve maden işleri yürütür.',f'''
-<section class="kapak"><div class="ic"><div class="kyazi"><h1>Karayolu, köprü ve altyapı yapım işleri</h1><p>2005 yılında Ankara'da kurulan firmamız, kamu kurumları ve özel sektör için yol, köprü, altyapı ve maden işleri yürütür.</p><div class="dug"><a class="d1" href="projeler.html">Projeler</a><a class="d3" href="kurumsal.html">Kurumsal</a></div></div>
-<div class="kharita">{harita()}</div><div class="secim" id="secim" aria-live="polite"></div></div></section>
-<section class="rakam"><dl class="ic"><div><dt>Kuruluş</dt><dd>2005</dd></div><div><dt>Tamamlanan proje</dt><dd>{BITEN}</dd></div><div><dt>Proje yürütülen il</dt><dd>{len(ILLER)}</dd></div><div><dt>Kalite ve çevre belgesi</dt><dd class="iso">ISO 9001<br>ISO 14001</dd></div></dl></section>
+<section class="kapak"><div class="fon" data-film="img/acilis.mp4"></div><div class="ic"><div class="kyazi"><h1>Karayolu, köprü ve altyapı yapım işleri</h1><p>2005 yılında Ankara'da kurulan firmamız, kamu kurumları ve özel sektör için yol, köprü, altyapı ve maden işleri yürütür.</p><div class="dug"><a class="d1" href="projeler.html">Projeler</a><a class="d3" href="kurumsal.html">Kurumsal</a></div></div>
+<div class="kharita">{harita()}</div><div class="secim" id="secim"></div></div><button class="dur" hidden>Hareketi durdur</button></section>
+<section class="rakam"><dl class="ic"><div><dt>Kuruluş</dt><dd data-say="2005">2005</dd></div><div><dt>Tamamlanan proje</dt><dd data-say="{BITEN}">{BITEN}</dd></div><div><dt>Proje yürütülen il</dt><dd data-say="{len(ILLER)}">{len(ILLER)}</dd></div><div><dt>Kalite ve çevre belgesi</dt><dd class="iso">ISO 9001<br>ISO 14001</dd></div></dl></section>
 <section><div class="ic"><div class="bas"><h2>Faaliyet alanları</h2><a class="tum" href="faaliyet-alanlari.html">Tümünü incele{OK}</a></div>
 <div class="alan">
 <a class="g2" href="faaliyet-alanlari.html#yol"><img src="img/asfalt-serimi.jpg" alt="Finişer ile asfalt serimi" loading="lazy"><span><b>Karayolu</b>Toprak tesviye, sanat yapıları, üstyapı ve asfalt</span></a>
@@ -68,7 +70,7 @@ sayfa('index.html','','Aturan Yol Yapı, 2005\'ten bu yana kamu kurumları ve ö
 <a href="faaliyet-alanlari.html#altyapi"><img src="img/galeri-10.jpg" alt="Ekskavatörle kazı" loading="lazy"><span><b>Altyapı</b>Yağmur suyu, drenaj ve taşkın hasarı onarımı</span></a>
 <a class="g2 duz" href="faaliyet-alanlari.html#maden"><em>6,5 milyon m³</em><span><b>Maden ve kırmataş</b>İki açık ocakta üstlenilen toplam dekapaj miktarı</span></a>
 </div></div></section>
-<section class="gri"><div class="ic"><div class="bas"><h2>Öne çıkan projeler</h2><a class="tum" href="projeler.html">Tüm projeler{OK}</a></div><div class="liste">{''.join(satir(p) for p in ONE)}</div></div></section>
+'''+ASAMA+f'''<section class="gri"><div class="ic"><div class="bas"><h2>Öne çıkan projeler</h2><a class="tum" href="projeler.html">Tüm projeler{OK}</a></div><div class="liste">{''.join(satir(p) for p in ONE)}</div></div></section>
 <section class="koyu"><div class="ic iki orta"><div><h2>Kurumsal</h2><p>Aturan Yol Yapı, Makina Mühendisi Abdurrahman Kurtoğlu ve İnşaat Mühendisi Süha Kurtulmuş tarafından 2 Şubat 2005'te kuruldu. Firmamız bölünmüş yol, asfalt, köprülü kavşak ve madencilik alanlarında faaliyet göstermektedir.</p><a class="tum" href="kurumsal.html">Firma hakkında{OK}</a></div>{film}</div></section>
 <section><div class="ic"><div class="bas"><h2>Referanslar</h2></div><div class="ref"><div><h3>Kamu</h3><ul>{''.join(f'<li>{k}</li>' for k in KAMU)}</ul></div><div><h3>Sanayi ve özel sektör</h3><ul>{''.join(f'<li>{k}</li>' for k in OZEL)}</ul></div></div></div></section>'''+son.replace('@',''))
 
