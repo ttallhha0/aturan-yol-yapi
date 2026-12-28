@@ -60,7 +60,7 @@ son='<section class="cagri"><div class="ic"><div><h2>İletişim</h2><p>İhale, i
 
 # Ana sayfa
 sayfa('index.html','','Aturan Yol Yapı, 2005\'ten bu yana kamu kurumları ve özel sektör için karayolu, köprü, altyapı ve maden işleri yürütür.',f'''
-<section class="kapak"><div class="fon" data-film="img/acilis.mp4"></div><div class="ic"><div class="kyazi"><h1>Karayolu, köprü ve altyapı yapım işleri</h1><p>2005 yılında Ankara'da kurulan firmamız, kamu kurumları ve özel sektör için yol, köprü, altyapı ve maden işleri yürütür.</p><div class="dug"><a class="d1" href="projeler.html">Projeler</a><a class="d3" href="kurumsal.html">Kurumsal</a></div></div>
+<section class="kapak"><div class="fon" data-film="img/acilis-yol.mp4"></div><div class="ic"><div class="kyazi"><h1>Karayolu, köprü ve altyapı yapım işleri</h1><p>2005 yılında Ankara'da kurulan firmamız, kamu kurumları ve özel sektör için yol, köprü, altyapı ve maden işleri yürütür.</p><div class="dug"><a class="d1" href="projeler.html">Projeler</a><a class="d3" href="kurumsal.html">Kurumsal</a></div></div>
 <div class="kharita">{harita()}</div><div class="secim" id="secim"></div></div><button class="dur" hidden>Hareketi durdur</button></section>
 <section class="rakam"><dl class="ic"><div><dt>Kuruluş</dt><dd data-say="2005">2005</dd></div><div><dt>Tamamlanan proje</dt><dd data-say="{BITEN}">{BITEN}</dd></div><div><dt>Proje yürütülen il</dt><dd data-say="{len(ILLER)}">{len(ILLER)}</dd></div><div><dt>Kalite ve çevre belgesi</dt><dd class="iso">ISO 9001<br>ISO 14001</dd></div></dl></section>
 <section><div class="ic"><div class="bas"><h2>Faaliyet alanları</h2><a class="tum" href="faaliyet-alanlari.html">Tümünü incele{OK}</a></div>
